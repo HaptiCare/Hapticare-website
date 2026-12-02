@@ -15,12 +15,15 @@ import {
   Layers,
   Heart,
   Sun,
-  Moon
+  Moon,
+  Menu,
+  X
 } from 'lucide-react';
 
 export const HaptiCareLandingPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [waitlistSuccess, setWaitlistSuccess] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('hapticare_theme');
@@ -103,28 +106,28 @@ export const HaptiCareLandingPage: React.FC = () => {
     <div className="min-h-screen bg-[#faf8ff] dark:bg-[#090d16] text-[#131b2e] dark:text-[#f1f5f9] flex flex-col font-sans transition-colors duration-300">
       {/* Main Navbar */}
       <nav className="bg-[#faf8ff]/90 dark:bg-[#090d16]/90 backdrop-blur-md border-b border-[#bcc9c6] dark:border-[#1e293b] sticky top-0 z-40 transition-colors duration-300">
-        <div className="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
-          <div className="flex items-center space-x-2.5">
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3 sm:py-4 w-full max-w-7xl mx-auto">
+          <div className="flex items-center space-x-2.5 min-w-0">
             <img
               src="/Hapticare-logo.png"
               alt="HaptiCare logomark"
-              className="w-9 h-9 object-contain"
+              className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
             />
-            <div className="text-xl font-bold text-[#006a62] dark:text-[#7cf6e7] tracking-tight">HaptiCare Labs</div>
+            <div className="text-base sm:text-xl font-bold text-[#006a62] dark:text-[#7cf6e7] tracking-tight whitespace-nowrap">HaptiCare Labs</div>
           </div>
-          <div className="hidden md:flex items-center space-x-8 text-sm font-semibold text-[#505f76] dark:text-[#94a3b8]">
+          <div className="hidden xl:flex items-center space-x-8 text-sm font-semibold text-[#505f76] dark:text-[#94a3b8]">
             <a href="#product" className="hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition">Product</a>
             <a href="#impact" className="hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition">Why It Matters</a>
             <a href="#stats" className="hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition">Statistics</a>
             <a href="#how" className="hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition">How It Works</a>
             <a href="#about" className="hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition">About</a>
           </div>
-          <div className="flex items-center space-x-3">
+          <div className="hidden xl:flex items-center space-x-3">
             {/* Dark/Light Mode Toggle Button */}
             <button
               onClick={toggleDarkMode}
               aria-label="Toggle dark mode"
-              className="p-2.5 rounded-full border border-[#bcc9c6] dark:border-[#334155] bg-white dark:bg-[#1e293b] text-[#505f76] dark:text-[#94a3b8] hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition shadow-xs flex items-center justify-center active:scale-95"
+              className="h-10 w-10 rounded-full border border-[#bcc9c6] dark:border-[#334155] bg-white dark:bg-[#1e293b] text-[#505f76] dark:text-[#94a3b8] hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition shadow-xs flex items-center justify-center active:scale-95"
             >
               {darkMode ? (
                 <Sun className="w-4 h-4 text-amber-400 fill-amber-400/20" />
@@ -134,12 +137,64 @@ export const HaptiCareLandingPage: React.FC = () => {
             </button>
             <a
               href="#waitlist"
-              className="bg-[#006a62] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#00302c] dark:hover:bg-[#00524c] transition active:scale-95 shadow-xs"
+              className="h-10 inline-flex items-center bg-[#006a62] text-white px-5 rounded-full text-sm font-semibold hover:bg-[#00302c] dark:hover:bg-[#00524c] transition active:scale-95 shadow-xs whitespace-nowrap"
             >
               Get Early Access
             </a>
           </div>
+          <div className="flex items-center xl:hidden">
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation"
+              className="h-11 w-11 rounded-full border border-[#bcc9c6] dark:border-[#334155] bg-white dark:bg-[#1e293b] text-[#505f76] dark:text-[#94a3b8] flex items-center justify-center"
+            >
+              {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
+        {isMobileMenuOpen && (
+          <div id="mobile-navigation" className="xl:hidden border-t border-[#bcc9c6] dark:border-[#1e293b] bg-[#faf8ff] dark:bg-[#090d16]">
+            <div className="max-w-7xl mx-auto px-5 sm:px-6 py-2 flex flex-col text-sm font-semibold text-[#505f76] dark:text-[#94a3b8]">
+              {[
+                ['Product', '#product'],
+                ['Why It Matters', '#impact'],
+                ['Statistics', '#stats'],
+                ['How It Works', '#how'],
+                ['About', '#about'],
+              ].map(([label, href]) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="py-3 hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition"
+                >
+                  {label}
+                </a>
+              ))}
+              <div className="mt-2 border-t border-[#bcc9c6] dark:border-[#1e293b] pt-4 pb-2 flex items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={toggleDarkMode}
+                  aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
+                  className="inline-flex items-center gap-2 text-[#505f76] dark:text-[#94a3b8] hover:text-[#006a62] dark:hover:text-[#7cf6e7] transition"
+                >
+                  {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+                  <span>{darkMode ? 'Light mode' : 'Dark mode'}</span>
+                </button>
+                <a
+                  href="#waitlist"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="inline-flex items-center justify-center bg-[#006a62] text-white px-5 py-3 rounded-full font-semibold hover:bg-[#00302c] dark:hover:bg-[#00524c] transition"
+                >
+                  Join the Waitlist
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
       </nav>
 
       <main className="flex-1">
